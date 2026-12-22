@@ -429,6 +429,10 @@ public:
 		// vertex shader, but allows the use of nested arrays.
 		bool raw_buffer_tese_input = false;
 
+		// If true, gl_PrimitiveID in tessellation shaders is relative to the instance: the flat patch index modulo
+		// spvIndirectParams[2] (patches per instance). Tese needs spvIndirectParams bound at indirect_params_buffer_index.
+		bool instance_relative_patch_id = false;
+
 		// If set, a vertex shader will be compiled as part of a tessellation pipeline.
 		// It will be translated as a compute kernel, so it can use the global invocation ID
 		// to index the output buffer.
@@ -1205,6 +1209,9 @@ protected:
 	uint32_t builtin_layer_id = 0;
 	uint32_t builtin_invocation_id_id = 0;
 	uint32_t builtin_primitive_id_id = 0;
+	bool uses_flat_patch_id = false;
+	std::string flat_patch_id_expr();
+	bool patch_id_is_instance_relative() const;
 	uint32_t builtin_subgroup_invocation_id_id = 0;
 	uint32_t builtin_subgroup_size_id = 0;
 	uint32_t builtin_dispatch_base_id = 0;
